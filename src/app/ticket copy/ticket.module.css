@@ -1,0 +1,326 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #09090b 0%, #171723 100%);
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: 2rem 1rem 8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #60a5fa, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+.screenContainer {
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 3rem;
+  perspective: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.screen {
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+  transform: rotateX(-50deg);
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  box-shadow: 0 -20px 40px rgba(96, 165, 250, 0.2);
+  margin-bottom: 0.5rem;
+}
+
+.screenText {
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.scrollArea {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 2rem;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  justify-content: center;
+}
+
+/* Hide scrollbar for a cleaner look */
+.scrollArea::-webkit-scrollbar {
+  height: 8px;
+}
+.scrollArea::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+.scrollArea::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.seatingGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  min-width: max-content;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rowLabel {
+  width: 2rem;
+  text-align: right;
+  font-weight: 600;
+  color: #64748b;
+  margin-right: 1rem;
+  font-size: 0.9rem;
+}
+
+.seatsGroup {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Aisles at seat 5 and 15 (0-indexed logic applied in React component) */
+.aisleRight {
+  margin-right: 2rem;
+}
+
+.seat {
+  width: 2.2rem;
+  height: 2.4rem;
+  border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  user-select: none;
+}
+
+.seat::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 10%;
+  width: 80%;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+}
+
+.seatAvailable {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+}
+
+.seatAvailable:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.seatVip {
+  background: rgba(234, 179, 8, 0.15);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  color: #fca5a5; /* slight tint */
+}
+.seatVip::after {
+  background: rgba(234, 179, 8, 0.2);
+}
+
+.seatVip:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: rgba(234, 179, 8, 0.25);
+  box-shadow: 0 8px 15px rgba(234, 179, 8, 0.15);
+  border-color: rgba(234, 179, 8, 0.5);
+}
+
+.seatBooked {
+  background: #27272a;
+  color: #18181b;
+  cursor: not-allowed;
+  border: 1px solid #18181b;
+}
+
+.seatBooked::after {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.seatSelected {
+  background: #10b981;
+  border: 1px solid #34d399;
+  color: #fff;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+  animation: pop 0.3s ease-out;
+}
+
+.seatSelected::after {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: translateY(-3px) scale(1.05); }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding: 1.5rem 2.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.legendBox {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 2rem;
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.bottomBarVisible {
+  transform: translateY(0);
+}
+
+.totalInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.totalLabel {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.totalPrice {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.selectedSeatsList {
+  font-size: 0.85rem;
+  color: #38bdf8;
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.2rem;
+}
+
+.checkoutBtn {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkoutBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+}
+
+.checkoutBtn:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem 0.5rem 7rem 0.5rem;
+  }
+  .scrollArea {
+    justify-content: flex-start;
+  }
+  .seatingGrid {
+    padding-right: 2rem;
+  }
+  .title {
+    font-size: 2rem;
+  }
+  .bottomBar {
+    padding: 1rem 1.5rem;
+  }
+  .checkoutBtn {
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+  }
+}
